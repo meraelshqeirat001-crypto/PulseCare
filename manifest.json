@@ -1,0 +1,17 @@
+{
+  "name": "PulseCare - Hypertension Care",
+  "short_name": "PulseCare",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f8fa",
+  "theme_color": "#123b55",
+  "description": "Bilingual hypertension self-monitoring and education app",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

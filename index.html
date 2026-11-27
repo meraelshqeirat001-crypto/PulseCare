@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123b55">
+  <meta name="description" content="PulseCare - bilingual hypertension self-management companion">
+  <title>PulseCare | Hypertension Care</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="PulseCare home">
+        <span class="brand-mark">♥</span><span><b>PulseCare</b><small data-i18n="brandSub">Hypertension care</small></span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#dashboard" data-page="dashboard"><span>⌂</span><em data-i18n="navDashboard">Dashboard</em></a>
+        <a href="#tracker" data-page="tracker"><span>▥</span><em data-i18n="navTracker">BP Tracker</em></a>
+        <a href="#medications" data-page="medications"><span>✚</span><em data-i18n="navMeds">Medications</em></a>
+        <a href="#lifestyle" data-page="lifestyle"><span>♡</span><em data-i18n="navLifestyle">Lifestyle & Education</em></a>
+        <a href="#safety" data-page="safety"><span>⚑</span><em data-i18n="navSafety">Safety & Red Flags</em></a>
+        <a href="#reports" data-page="reports"><span>▤</span><em data-i18n="navReports">Health Reports</em></a>
+        <a href="#healthfile" data-page="healthfile"><span>▣</span><em data-i18n="navHealth">My Health File</em></a>
+        <a href="#settings" data-page="settings"><span>⚙</span><em data-i18n="navSettings">Settings & Backup</em></a>
+      </nav>
+      <div class="sidebar-foot"><span class="offline-dot"></span><span data-i18n="offlineReady">Offline-ready</span></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+        <div><p class="eyebrow" data-i18n="topEyebrow">YOUR HEART HEALTH COMPANION</p><h1 id="pageTitle">Dashboard</h1></div>
+        <div class="top-actions"><span class="today" id="todayLabel"></span><button class="lang-btn" id="langBtn">العربية</button></div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-card">
+          <div><p class="eyebrow light" data-i18n="welcomeEyebrow">SMALL STEPS. HEALTHIER HEART.</p><h2 data-i18n="welcomeTitle">Take charge of your blood pressure.</h2><p data-i18n="welcomeText">Track your readings, stay on schedule, and build heart-healthy habits.</p><a class="btn btn-white" href="#tracker" data-i18n="recordNow">Record a reading</a></div>
+          <div class="heart-art" aria-hidden="true">♥<span>+</span></div>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow" data-i18n="overview">OVERVIEW</p><h2 data-i18n="yourHealth">Your health at a glance</h2></div><span class="muted" data-i18n="latestSaved">Based on your saved entries</span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon blue">↕</div><p data-i18n="latestBP">Latest blood pressure</p><strong id="dashBP">— / —</strong><small id="dashBPDate" data-i18n="noReadings">No readings yet</small></article>
+          <article class="stat-card"><div class="stat-icon mint">♥</div><p data-i18n="latestPulse">Latest pulse</p><strong id="dashPulse">— <small data-i18n="bpm">bpm</small></strong><small data-i18n="beatsPerMinute">Beats per minute</small></article>
+          <article class="stat-card"><div class="stat-icon amber">✚</div><p data-i18n="medicationToday">Medication entries</p><strong id="dashMeds">0</strong><small data-i18n="medsSaved">Saved medication plans</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel"><div class="panel-head"><div><p class="eyebrow" data-i18n="recentActivity">RECENT ACTIVITY</p><h3 data-i18n="recentReadings">Recent readings</h3></div><a href="#tracker" class="text-link" data-i18n="viewAll">View all</a></div><div id="recentList" class="reading-list empty-state" data-i18n="noReadingsYet">Your readings will appear here after you add them.</div></article>
+          <article class="panel tip-panel"><div class="tip-icon">✦</div><p class="eyebrow" data-i18n="dailyTip">DAILY HEALTH TIP</p><h3 data-i18n="tipTitle">Make salt swaps</h3><p data-i18n="tipText">Choose fresh foods more often and compare food labels to reduce sodium. Avoid potassium-based salt substitutes unless your clinician says they are safe for you.</p><a href="#lifestyle" class="text-link" data-i18n="learnMore">Explore healthy habits →</a></article>
+        </div>
+        <p class="disclaimer" data-i18n="generalDisclaimer">PulseCare is an educational tracking tool and does not replace professional medical advice, diagnosis, or treatment.</p>
+      </section>
+
+      <section class="page" id="page-tracker">
+        <div class="page-intro"><p class="eyebrow" data-i18n="monitor">MONITOR</p><h2 data-i18n="trackerTitle">Blood pressure tracker</h2><p data-i18n="trackerDesc">Record your blood pressure and pulse to discuss patterns with your healthcare professional.</p></div>
+        <div class="content-grid tracker-grid">
+          <article class="panel"><h3 data-i18n="addReading">Add a reading</h3>
+            <form id="bpForm" class="form-grid">
+              <label><span data-i18n="systolic">Systolic (top number)</span><input type="number" id="sys" min="50" max="300" required placeholder="e.g. 128"></label>
+              <label><span data-i18n="diastolic">Diastolic (bottom number)</span><input type="number" id="dia" min="30" max="200" required placeholder="e.g. 78"></label>
+              <label><span data-i18n="pulse">Pulse (bpm)</span><input type="number" id="pulse" min="20" max="250" placeholder="e.g. 72"></label>
+              <label><span data-i18n="dateTime">Date & time</span><input type="datetime-local" id="bpDate" required></label>
+              <label class="full"><span data-i18n="notes">Notes (optional)</span><textarea id="bpNotes" rows="2" placeholder="How were you feeling?"></textarea></label>
+              <button class="btn btn-primary full" type="submit" data-i18n="saveReading">Save reading</button>
+            </form><div id="readingAlert" class="inline-alert" hidden></div>
+          </article>
+          <article class="panel"><div class="panel-head"><h3 data-i18n="measurementGuide">Measurement guide</h3><span class="pill">2–5 min</span></div><ol class="guide-list"><li data-i18n="guide1">Rest quietly for 5 minutes before measuring.</li><li data-i18n="guide2">Sit with your back supported and feet flat on the floor.</li><li data-i18n="guide3">Keep your arm supported at heart level.</li><li data-i18n="guide4">Use a correctly sized cuff on bare skin.</li><li data-i18n="guide5">Take two readings one minute apart when advised, and record both.</li></ol><p class="small-note" data-i18n="guideNote">Follow the measurement instructions provided by your clinician and monitor at the times they recommend.</p></article>
+        </div>
+        <article class="panel table-panel"><div class="panel-head"><h3 data-i18n="history">Reading history</h3><button class="btn btn-quiet btn-sm" id="clearReadings" data-i18n="clearHistory">Clear history</button></div><div class="table-wrap"><table><thead><tr><th data-i18n="date">Date</th><th data-i18n="bp">BP (mmHg)</th><th data-i18n="pulse">Pulse</th><th data-i18n="category">Guide</th><th></th></tr></thead><tbody id="bpRows"><tr><td colspan="5" class="muted">—</td></tr></tbody></table></div></article>
+      </section>
+
+      <section class="page" id="page-medications">
+        <div class="page-intro"><p class="eyebrow" data-i18n="treatment">TREATMENT SUPPORT</p><h2 data-i18n="medTitle">Medication management</h2><p data-i18n="medDesc">Keep an organized list of prescribed medicines and mark doses as taken.</p></div>
+        <div class="content-grid">
+          <article class="panel"><h3 data-i18n="addMedication">Add medication</h3><form id="medForm" class="form-grid"><label class="full"><span data-i18n="medName">Medication name</span><input id="medName" required placeholder="As prescribed"></label><label><span data-i18n="dose">Dose</span><input id="medDose" placeholder="e.g. 5 mg"></label><label><span data-i18n="schedule">Schedule</span><input id="medSchedule" placeholder="e.g. Every morning"></label><label class="full"><span data-i18n="instructions">Instructions (optional)</span><textarea id="medInstructions" rows="2"></textarea></label><button class="btn btn-primary full" type="submit" data-i18n="saveMedication">Save medication</button></form></article>
+          <article class="panel"><div class="panel-head"><h3 data-i18n="yourMedicines">Your medicines</h3><span class="pill" id="medCount">0</span></div><div id="medList" class="stack-list empty-state" data-i18n="noMeds">No medications saved yet.</div><p class="small-note" data-i18n="medSafety">Never start, stop, skip, or change a prescribed medicine dose based only on this app. Ask your prescriber or pharmacist.</p></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-lifestyle">
+        <div class="page-intro"><p class="eyebrow" data-i18n="prevention">PREVENTION & SELF-CARE</p><h2 data-i18n="lifeTitle">Lifestyle & education</h2><p data-i18n="lifeDesc">Everyday choices can support blood pressure management alongside your treatment plan.</p></div>
+        <div class="education-grid">
+          <article class="edu-card"><div class="edu-icon">🥗</div><h3 data-i18n="nutrition">Heart-smart nutrition</h3><p data-i18n="nutritionText">Eat more vegetables, fruits, legumes, whole grains and minimally processed foods. Limit salty pickles, processed meats, instant foods and salty snacks. Adapt advice to your health needs.</p></article>
+          <article class="edu-card"><div class="edu-icon">🚶</div><h3 data-i18n="activity">Physical activity</h3><p data-i18n="activityText">Aim for regular, appropriate movement such as walking, as approved by your healthcare professional. Start gradually and stop if you feel chest pain, severe breathlessness or faintness.</p></article>
+          <article class="edu-card"><div class="edu-icon">⚖</div><h3 data-i18n="weight">Healthy weight</h3><p data-i18n="weightText">If recommended, gradual weight management may help improve blood pressure. Focus on sustainable habits rather than rapid weight loss.</p></article>
+          <article class="edu-card"><div class="edu-icon">🚭</div><h3 data-i18n="smoking">Avoid tobacco</h3><p data-i18n="smokingText">Smoking and tobacco increase cardiovascular risk. Ask a healthcare professional about support to quit.</p></article>
+          <article class="edu-card"><div class="edu-icon">🌙</div><h3 data-i18n="sleep">Sleep & stress</h3><p data-i18n="sleepText">Keep a regular sleep routine and try calming activities such as slow breathing or relaxation. Seek help for persistent sleep problems or stress.</p></article>
+          <article class="edu-card"><div class="edu-icon">🧂</div><h3 data-i18n="salt">Reduce sodium</h3><p data-i18n="saltText">Taste food before adding salt, use herbs and lemon for flavor, and check labels. Ask before using salt substitutes, especially if you have kidney disease or take certain medicines.</p></article>
+        </div>
+        <article class="panel"><h3 data-i18n="localNote">Local food swaps</h3><div class="swap-grid"><div><b data-i18n="swap1a">Instead of frequent salty pickles</b><span data-i18n="swap1b">Try fresh cucumber, tomato, mint and lemon.</span></div><div><b data-i18n="swap2a">Instead of processed luncheon meats</b><span data-i18n="swap2b">Choose fresh, simply prepared protein when possible.</span></div><div><b data-i18n="swap3a">Instead of adding salt automatically</b><span data-i18n="swap3b">Use garlic, herbs, sumac or lemon for flavor.</span></div></div></article>
+      </section>
+
+      <section class="page" id="page-safety">
+        <div class="page-intro"><p class="eyebrow" data-i18n="important">IMPORTANT SAFETY INFORMATION</p><h2 data-i18n="safetyTitle">Safety & red-flag alerts</h2><p data-i18n="safetyDesc">Know when to repeat a measurement, contact your care team, or seek emergency help.</p></div>
+        <article class="emergency-card"><div class="emergency-symbol">!</div><div><h3 data-i18n="emergencyTitle">Possible emergency symptoms</h3><p data-i18n="emergencyText">Call your local emergency number immediately for chest pain, severe shortness of breath, fainting, new weakness or numbness (especially on one side), facial drooping, trouble speaking, sudden vision changes, or a sudden severe headache. Do not wait for another blood pressure reading.</p></div></article>
+        <div class="content-grid">
+          <article class="panel"><span class="pill pill-red" data-i18n="redFlag">RED FLAG</span><h3 data-i18n="veryHigh">Very high reading</h3><p data-i18n="veryHighText">If your reading is higher than 180 systolic and/or 120 diastolic, wait at least 1 minute and measure again.</p><ul class="plain-list"><li data-i18n="highAction1">If it remains that high and you have symptoms such as chest pain, breathlessness, weakness, numbness, vision change or difficulty speaking: call emergency services now.</li><li data-i18n="highAction2">If it remains that high without symptoms: contact a healthcare professional urgently for instructions. Do not attempt to rapidly lower it yourself.</li></ul></article>
+          <article class="panel"><span class="pill pill-blue" data-i18n="clinicalNote">CLINICAL NOTE</span><h3 data-i18n="notDiagnosis">Not a diagnosis</h3><p data-i18n="notDiagnosisText">A single reading does not confirm hypertension or determine your personal target. Blood pressure categories and treatment goals depend on clinical guidance and individual factors.</p><p class="small-note" data-i18n="callAdvice">When in doubt, contact your healthcare team. This app does not monitor you continuously or send alerts to emergency services.</p></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-reports">
+        <div class="page-intro"><p class="eyebrow" data-i18n="shareCare">SHARE WITH YOUR CARE TEAM</p><h2 data-i18n="reportsTitle">Health reports</h2><p data-i18n="reportsDesc">Create a simple summary of your saved entries for your next appointment.</p></div>
+        <article class="panel"><div class="panel-head"><h3 data-i18n="reportPreview">Report preview</h3><button class="btn btn-primary btn-sm" id="printReport" data-i18n="printSave">Print / Save PDF</button></div><div id="reportContent" class="report-content"></div><p class="small-note" data-i18n="reportPrivacy">Your report is generated on this device. Review it before sharing and use a secure method to send it.</p></article>
+      </section>
+
+      <section class="page" id="page-healthfile">
+        <div class="page-intro"><p class="eyebrow" data-i18n="personalRecord">PERSONAL RECORD</p><h2 data-i18n="healthTitle">My health file</h2><p data-i18n="healthDesc">Store basic information that may help you prepare for a healthcare visit.</p></div>
+        <article class="panel"><form id="healthForm" class="form-grid"><label><span data-i18n="fullName">Name / preferred name</span><input id="healthName"></label><label><span data-i18n="birthYear">Year of birth</span><input id="birthYear" type="number" min="1900" max="2100"></label><label><span data-i18n="clinician">Doctor / clinic</span><input id="clinician"></label><label><span data-i18n="emergencyContact">Emergency contact</span><input id="emergencyContact"></label><label class="full"><span data-i18n="conditions">Known conditions</span><textarea id="conditions" rows="2" placeholder="e.g. diabetes, kidney disease"></textarea></label><label class="full"><span data-i18n="allergies">Allergies</span><textarea id="allergies" rows="2"></textarea></label><label class="full"><span data-i18n="otherMedicines">Other medicines / notes</span><textarea id="otherMedicines" rows="3"></textarea></label><button class="btn btn-primary full" type="submit" data-i18n="saveHealth">Save health file</button></form><p class="small-note" data-i18n="healthPrivacy">This information stays in this browser on this device unless you export a backup. Avoid using a shared device.</p></article>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-intro"><p class="eyebrow" data-i18n="dataControl">YOUR DATA, YOUR CONTROL</p><h2 data-i18n="settingsTitle">Settings & backup</h2><p data-i18n="settingsDesc">Choose your language and protect your information with a backup file.</p></div>
+        <div class="content-grid">
+          <article class="panel"><h3 data-i18n="language">Language</h3><p class="muted" data-i18n="languageDesc">Switch the app interface language.</p><div class="button-row"><button class="btn btn-primary" id="englishBtn">English</button><button class="btn btn-outline" id="arabicBtn">العربية</button></div></article>
+          <article class="panel"><h3 data-i18n="backupTitle">Backup & restore</h3><p class="muted" data-i18n="backupDesc">Export your health file, readings and medication list, or restore them on this device.</p><div class="stack-actions"><button class="btn btn-primary" id="exportBtn" data-i18n="exportBackup">Export backup (.json)</button><label class="btn btn-outline file-label"><span data-i18n="restoreBackup">Restore backup</span><input type="file" id="restoreInput" accept=".json,application/json" hidden></label></div><p id="backupStatus" class="small-note" aria-live="polite"></p></article>
+        </div>
+        <article class="panel danger-zone"><h3 data-i18n="dataManagement">Data management</h3><p data-i18n="deleteWarning">Deleting app data cannot be undone. Export a backup first if you may need your information later.</p><button class="btn btn-danger" id="deleteAll" data-i18n="deleteAll">Delete all app data</button></article>
+        <p class="disclaimer" data-i18n="privacyNote">PulseCare stores information locally in your browser. Clearing browser data or changing devices may remove your records. Back up regularly.</p>
+      </section>
+
+      <footer class="footer"><span>PulseCare © 2026</span><span data-i18n="footerText">For education and self-monitoring support • Not a medical device</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+  <script>if ("serviceWorker" in navigator && location.protocol !== "file:") { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {})); }</script>
+</body>
+</html>
